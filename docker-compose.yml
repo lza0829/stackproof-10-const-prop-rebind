@@ -1,0 +1,15 @@
+name: stackproof
+services:
+  backend:
+    build: ./backend
+    ports: ["13070:13070"]
+    volumes:
+      - ./:/workspace
+      - ./data-run:/workspace/data-run
+    environment:
+      工作区: /workspace
+      核验耗时上限毫秒: "15000"
+  frontend:
+    build: ./frontend
+    ports: ["8070:80"]
+    depends_on: [backend]
